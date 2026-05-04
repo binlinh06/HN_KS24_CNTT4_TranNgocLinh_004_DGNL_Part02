@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Title</title>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
+          integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+</head>
+<body>
+<form method="get" th:action="@{/parts}">
+    <input type="text" name="keyword" th:value="${keyword}">
+    <button type="submit">Search</button>
+</form>
+<a th:href="@{/parts/add}">Thêm</a>
+<h3>Danh sách Category</h3>
+
+<table border="1">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Tên</th>
+        <th>Mô tả</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="c : ${categories}">
+        <td th:text="${c.id}"></td>
+        <td th:text="${c.name}"></td>
+        <td th:text="${c.description}"></td>
+    </tr>
+    </tbody>
+</table>
+<h3>Danh sách Linh kiện</h3>
+<table border="1">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Tên</th>
+        <th>Hãng</th>
+        <th>Giá</th>
+        <th>Ngày</th>
+        <th>Category</th>
+        <th>Trạng thái</th>
+        <th>Action</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="p : ${parts.content}">
+        <td th:text="${p.id}"></td>
+        <td th:text="${p.partName}"></td>
+        <td th:text="${p.manufacturer}"></td>
+        <td th:text="${p.price}"></td>
+        <td th:text="${p.releaseDate}"></td>
+
+        <td th:text="${p.category != null ? p.category.name : 'No Category'}"></td>
+
+        <td th:text="${p.inStock ? 'Còn hàng' : 'Hết hàng'}"></td>
+
+        <td>
+            <a th:href="@{/parts/edit/{id}(id=${p.id})}">Sửa</a>
+            <a th:href="@{/parts/delete/{id}(id=${p.id})}"
+               onclick="return confirm('Xóa?')">Xóa</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+<nav aria-label="Page navigation">
+    <ul class="pagination">
+
+        <li class="page-item" th:classappend="${!parts.hasPrevious()} ? 'disabled'">
+            <a class="page-link"
+               th:href="@{/parts(page=${parts.number - 1}, keyword=${keyword})}">
+                Trang trước
+            </a>
+        </li>
+
+        <li class="page-item"
+            th:each="i : ${#numbers.sequence(0, parts.totalPages - 1)}"
+            th:classappend="${i == parts.number} ? 'active'">
+
+            <a class="page-link"
+               th:href="@{/parts(page=${i}, keyword=${keyword})}"
+               th:text="${i + 1}">
+            </a>
+        </li>
+
+        <li class="page-item" th:classappend="${!parts.hasNext()} ? 'disabled'">
+            <a class="page-link"
+               th:href="@{/parts(page=${parts.number + 1}, keyword=${keyword})}">
+                Trang sau
+            </a>
+        </li>
+
+    </ul>
+</nav>
+
+<!-- Optional JavaScript -->
+<!-- jQuery first, then Popper.js, then Bootstrap JS -->
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
+        integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
+        crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"
+        integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1"
+        crossorigin="anonymous"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"
+        integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM"
+        crossorigin="anonymous"></script>
+</body>
+</html>
+
